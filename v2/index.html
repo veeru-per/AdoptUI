@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAP Fiori – Sales Order (v2)</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Shell -->
+<div class="shell">
+  <div class="shell-logo"><span>SAP</span></div>
+  <div class="shell-sep"></div>
+  <div class="shell-app">Sales Order Management</div>
+  <div class="shell-space"></div>
+  <button id="adaptBtn" onclick="toggleAdapt()">✏ Adapt UI</button>
+  <div class="avatar">V</div>
+</div>
+
+<!-- Adapt banner -->
+<div id="adaptBanner">
+  ✏ ADAPT UI MODE &nbsp;·&nbsp;
+  <strong>Drag field</strong> within or between sections &nbsp;·&nbsp;
+  <strong>Drag to orange header</strong> to move field to that section &nbsp;·&nbsp;
+  <strong>Drag to ＋ zone</strong> to create a new section &nbsp;·&nbsp;
+  <strong>Click section header</strong> to add/remove fields &nbsp;·&nbsp;
+  Esc to exit
+</div>
+
+<!-- Layout bar -->
+<div class="lbar">
+  <label>Layout:</label>
+  <select id="layoutSel" onchange="loadLayout(this.value)">
+    <option value="_default">Default Layout</option>
+  </select>
+  <button class="btn btn-ghost" onclick="resetLayout()">↺ Reset</button>
+</div>
+
+<!-- Page content -->
+<div class="page-content">
+  <div class="ph">
+    <div>
+      <div class="ph-title">Sales Order <em>#SO-2024-00847</em></div>
+      <div class="ph-sub">Created 15 May 2024 by V. Sharma &nbsp;·&nbsp; Last modified 2 hours ago</div>
+    </div>
+    <div class="ph-actions">
+      <span class="badge badge-open">● Open</span>
+      <button class="btn btn-ghost">Edit</button>
+      <button class="btn btn-primary">Submit Order</button>
+    </div>
+  </div>
+
+  <!-- Dynamic rows rendered here -->
+  <div class="page-rows" id="pageRows"></div>
+
+  <!-- New section drop zone — shown only while dragging a field -->
+  <div id="newSecZone">
+    <span class="nz-icon">＋</span>
+    <span>Drop here to create a <strong>new section</strong> with this field</span>
+  </div>
+</div>
+
+<!-- Floating adapt toolbar -->
+<div id="adaptToolbar">
+  <span class="tl-label">✏ Adapt</span>
+  <div class="tl-sep"></div>
+  <button class="btn btn-adapt btn-sm" onclick="addSectionToExistingRow()">＋ Section to Last Row</button>
+  <button class="btn btn-adapt btn-sm" onclick="addNewRowSection()">＋ New Row</button>
+  <div class="tl-sep"></div>
+  <button class="btn btn-primary btn-sm" onclick="openSave()">💾 Save Layout</button>
+</div>
+
+<!-- Drag ghost -->
+<div id="dragGhost"></div>
+
+<!-- Save modal -->
+<div class="overlay" id="modal">
+  <div class="modal">
+    <div class="mhd">
+      <h3>Save Layout As…</h3>
+      <button onclick="closeSave()">×</button>
+    </div>
+    <div class="mbody">
+      <label>Layout Name</label>
+      <input type="text" id="lname" placeholder="e.g. My Custom Layout">
+    </div>
+    <div class="mft">
+      <button class="btn btn-ghost" onclick="closeSave()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveLayout()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Field Picker Popup -->
+<div id="fpOverlay" onclick="closeFieldPicker()"></div>
+<div id="fpPopup">
+  <div class="fp-hd">
+    <span class="fp-title">Add / Remove Fields</span>
+    <button class="fp-close" onclick="closeFieldPicker()">×</button>
+  </div>
+  <input type="text" id="fpSearch" placeholder="Search fields…" oninput="renderFieldPicker()" autocomplete="off">
+  <div class="fp-list" id="fpList"></div>
+  <div class="fp-ft">
+    <button class="btn btn-primary btn-sm" onclick="closeFieldPicker()">Done</button>
+  </div>
+</div>
+
+<!-- Toasts -->
+<div id="toasts"></div>
+
+<!-- Scripts (order matters) -->
+<script src="js/data.js"></script>
+<script src="js/gridconfigurations.js"></script>
+<script src="js/GridControl.js"></script>
+<script src="js/render.js"></script>
+<script src="js/adapt.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
